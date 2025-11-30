@@ -1,0 +1,222 @@
+<!-- Responsive Rolls-Royce Page (Improved Desktop + Mobile) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rolls-Royce</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a0a0a, #3b3b3b);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      background-image: url('https://blog.bramanrolls-roycepalmbeach.com/wp-content/uploads/2024/10/Rolls-Royce-Droptail-FEATURED.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animated-form {
+      animation: slideDown 1s ease-out;
+      background: #ffffffdd;
+      backdrop-filter: blur(5px);
+      border-radius: 20px;
+    }
+
+    @keyframes slideDown {
+      0% { opacity: 0; transform: translateY(-40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-control, .form-select {
+      background-color: #f0f7ff;
+      border: 2px solid #bcd6ff;
+      transition: 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+      box-shadow: 0 0 8px #007bff;
+      border-color: #007bff;
+    }
+
+    .form-animated-card {
+      animation: glowPulse 2.5s infinite ease-in-out;
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 10px #007bff; }
+      50% { box-shadow: 0 0 25px #66aaff; }
+      100% { box-shadow: 0 0 10px #007bff; }
+    }
+
+    /* Mobile Tweaks */
+    @media (max-width: 768px) {
+      .navbar-brand img {
+        width: 80px;
+        height: auto;
+      }
+
+      iframe {
+        width: 100% !important;
+        margin-left: 0 !important;
+      }
+
+      .card.text-center {
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark fixed-top  bg-opacity-75 border">
+  <div class="container-fluid">
+    <a class="navbar-brand fs-3 fw-bold" href="#">Rolls-Royce</a>
+    <a class="navbar-brand" href="#"><img src="rr.jpg" width="70" class="img-fluid"></a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="offcanvas offcanvas-end text-bg-dark" id="offcanvasDarkNavbar">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menu</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallary.html">Gallery</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+              <li><a class="dropdown-item" href="#">Models</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="https://careers.rolls-royce.com/india/our-locations/india">Discover</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <form class="d-flex mt-3" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" />
+          <button class="btn btn-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>
+<br><br><br><br>
+
+<!-- FORM SECTION -->
+<div class="container " style="margin-top: 10%;">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-11">
+      <div class="card shadow-sm p-4 animated-form form-animated-card">
+        <h3 class="text-center mb-4">User Registration Form</h3>
+
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your full name" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email address</label>
+            <input type="email" class="form-control" placeholder="Enter your email" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Home Address</label>
+            <input type="text" class="form-control" placeholder="Enter your full address" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Select City</label>
+            <select class="form-select">
+              <option disabled selected>Choose...</option>
+              <option>Kolhapur</option>
+              <option>Sangli</option>
+              <option>Satara</option>
+              <option>Pune</option>
+            </select>
+          </div>
+
+          <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="agree" />
+            <label for="agree" class="form-check-label">I agree to the terms & conditions</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="text-white text-center py-5 mt-5">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Welcome to Rolls-Royce</h1>
+    <p class="lead">Experience luxury, power, and timeless elegance.</p>
+    <a href="#" class="btn btn-light btn-lg">Explore Models</a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container mt-5">
+  <div class="row text-center text-light">
+    <div class="col-md-4 col-12 mb-3">
+      <div class="p-4 border rounded shadow-sm bg-dark bg-opacity-50">
+        <h2 class="h5">Premium Quality</h2>
+        <p>Built with unmatched craftsmanship and precision.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-12 mb-3">
+      <div class="p-4 border rounded shadow-sm bg-dark bg-opacity-50">
+        <h2 class="h5">Luxury Design</h2>
+        <p>Experience the elegance of world‑class engineering.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-12 mb-3">
+      <div class="p-4 border rounded shadow-sm bg-dark bg-opacity-50">
+        <h2 class="h5">Advanced Technology</h2>
+        <p>Equipped with cutting‑edge innovation for the future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<br>
+
+<!-- MAP SECTION -->
+<div class="container-fluid px-0 text-center">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930942.43135944!2d73.07419993762463!3d15.813918370984629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae176ff2555555%3A0x1a173a43366a826a!2sRolls-Royce!5e0!3m2!1sen!2sin!4v1764501653488!5m2!1sen!2sin"
+    width="100%" height="450" style="border:0" loading="lazy"></iframe>
+</div>
+
+<!-- FOOTER -->
+<div class="card text-center text-light mt-4 bg-secondary bg-opacity-75">
+  <div class="card-header bg-secondary">Featured</div>
+  <div class="card-body">
+    <h5 class="card-title">Welcome to Rolls-Royce</h5>
+    <p class="card-text">Experience luxury, power, and timeless elegance.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
